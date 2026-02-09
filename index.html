@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rona 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --pink-main: #ff69b4;
+  --pink-dark: #ff1493;
+  --pink-soft: #ffb6c1;
+  --bg-grad: linear-gradient(135deg, #ffdde1, #ffe4e1);
+  --card-bg: #fff0f5;
+  --text-main: #5a2a3c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-grad);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', 'Comic Sans MS', sans-serif;
+  color: var(--text-main);
+  padding: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  max-width: 650px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 25px;
+  border: 2px solid var(--pink-soft);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 55px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 20px;
+  border: 2px solid var(--pink-soft);
+  margin: 15px 0;
+  transition: transform 0.35s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: var(--pink-main);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(255,105,180,0.4);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  background: var(--pink-dark);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 12px 22px rgba(255,105,180,0.6);
+}
+
+.secondary-btn {
+  background: #f3a6c9;
+  margin-top: 20px;
+}
+
+.secondary-btn:hover {
+  background: #e78ab6;
+  transform: translateY(-2px) scale(1.05);
+}
+
+.hidden { display: none; }
+
+.letter {
+  text-align: left;
+  line-height: 1.7;
+  animation: fadeIn 0.6s ease;
+}
+
+.letter p {
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+.letter p:hover {
+  background: rgba(255, 182, 193, 0.25);
+}
+
+.signature {
+  margin-top: 25px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 22px; }
+  button { font-size: 0.9rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GIF CARD -->
+<div class="card" id="introCard">
+  <h1>I Have Something for You 💖</h1>
+  <img src="letter.gif" alt="Letter GIF">
+  <p>There’s something I’ve been wanting to say…</p>
+  <button onclick="showLetter()">Open the Letter 💌</button>
+</div>
+
+<!-- LETTER CARD -->
+<div class="card hidden" id="letterCard">
+  <h1>Dear Rona,</h1>
+
+  <div class="letter">
+    <p>Recently, my life has been in a whirlwind with everything happening within my family. But through it all, there was one thing that kept me sane, and that was you. Talking to you has been one of the best things that happened to me this year, and I am truly thankful for that.</p>
+
+    <p>When you messaged me on Messenger and when we started talking on IG, I felt at peace, knowing there was someone I could talk to, someone who would listen to all my rants and yaps.</p>
+
+    <p>Talking to you brought back the feeling of being a normal adult, living a normal life away from the pressures of family obligations and my personal career worries.</p>
+
+    <p>Even though we barely met face to face, your presence and words, even through chatting, gave me relief and peace of mind. I truly appreciate it more than words can say.</p>
+
+    <p>I know that by now, what I’m about to say is no longer a secret, because it’s probably obvious. I really like you because you’re intelligent, you have a likeable and friendly personality, you have great humor, and I can’t forget the fact that you’re beautiful and cute too.</p>
+
+    <p>With all of that said, I want to be honest with you and say this clearly. I would like to court you. Not to rush you or demand anything, but to offer my time, effort, and intention in a way that is patient and sincere.</p>
+
+    <p>I understand that healing takes time, and if you’re still finding your footing after your past relationship, I am willing to wait and simply be there, for conversations, for support in all your endeavors, and to remind you that life is worth living again.</p>
+
+    <p>If you allow me, I would like to walk beside you at your pace, one genuine step at a time, and see where honesty and care lead us.</p>
+
+    <p class="signature">
+      Sincerely yours,<br>
+      Jop
+    </p>
+  </div>
+
+  <button class="secondary-btn" onclick="returnToGif()">← Go Back</button>
+</div>
+
+<script>
+function showLetter() {
+  document.getElementById("introCard").classList.add("hidden");
+  document.getElementById("letterCard").classList.remove("hidden");
+}
+
+function returnToGif() {
+  document.getElementById("letterCard").classList.add("hidden");
+  document.getElementById("introCard").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
